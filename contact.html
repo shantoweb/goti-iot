@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — Goti IoT</title>
+<meta name="description" content="Talk to the Goti IoT team — request a demo, book a meeting, or get in touch about partnership and B2B fleet intelligence." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* =============================================================
+   TOKENS — mirror the main site, plus the Figma's contact palette
+   ============================================================= */
+:root {
+  --navy: #141531;
+  --navy-90: #1c1d3e;
+  --navy-80: #2a2b54;
+  --accent: #0057FF;
+  --accent-soft: #E6EEFF;
+  --accent-hover: #0046cc;
+  --bg: #FFFFFF;
+  --bg-alt: #F0F2F8;
+  --heading: #141531;
+  --body: #3D3F5C;
+  --meta: #6B7280;
+  --line: #E2E5F0;
+  --line-2: #E8EAF6;
+  --shadow-sm: 0 1px 2px rgba(20,21,49,0.04), 0 1px 3px rgba(20,21,49,0.06);
+  --shadow-md: 0 4px 12px rgba(20,21,49,0.06), 0 2px 4px rgba(20,21,49,0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(20,21,49,0.12), 0 8px 16px rgba(20,21,49,0.06);
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --container: 1240px;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Contact-page (Figma) tokens */
+  --contact-bg: #F6F8FF;       /* card + page wash */
+  --contact-stroke: #E9EAFF;   /* card + tab-track stroke */
+  --contact-ink: #292929;      /* labels */
+  --contact-ink-strong: #181818;
+  --contact-deep: #002D2F;     /* hero headline / left-column ink */
+  --contact-muted: #A3A3A3;    /* privacy copy */
+  --contact-divider: #E9EAFF;
+  --font-contact: 'Poppins', system-ui, sans-serif;
+}
+
+/* =============================================================
+   RESET + BASE
+   ============================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 32px; }
+@media (max-width: 768px) { .container { padding: 0 20px; } }
+
+/* =============================================================
+   NAV (matches index.html)
+   ============================================================= */
+.nav { position: sticky; top: 0; z-index: 100; background: var(--navy); color: #fff; transition: box-shadow .2s ease; }
+.nav.scrolled { box-shadow: 0 8px 24px rgba(20,21,49,0.18); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 32px; }
+.nav-brand img { height: 28px; width: auto; filter: brightness(0) invert(1); }
+.nav-links { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; flex: 1; justify-content: center; }
+.nav-links a {
+  font-family: var(--font-display); font-size: 15px; font-weight: 500;
+  color: rgba(255,255,255,0.82); transition: color .2s ease; position: relative; padding: 6px 0;
+}
+.nav-links a:hover, .nav-links a.is-active { color: #fff; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.nav-links a:hover::after, .nav-links a.is-active::after { transform: scaleX(1); }
+.nav-cta .btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 600; font-size: 14px;
+  background: var(--accent); color: #fff; padding: 10px 20px;
+  border-radius: 10px; min-height: 42px; box-shadow: 0 4px 14px rgba(0,87,255,0.28);
+  transition: background .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+.nav-cta .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+@media (max-width: 860px) { .nav-links { display: none; } .nav-inner { height: 66px; } }
+
+/* =============================================================
+   HERO — split layout from the Figma
+   ============================================================= */
+.contact-hero {
+  background: var(--contact-bg);
+  font-family: var(--font-contact);
+  position: relative;
+  overflow: hidden;
+}
+.contact-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0,87,255,0.05), transparent 42%),
+    radial-gradient(circle at 95% 92%, rgba(0,45,47,0.045), transparent 50%);
+  pointer-events: none;
+}
+.contact-hero .container {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: stretch;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+/* LEFT column ---------------------------------------------------- */
+.contact-lede { display: flex; flex-direction: column; justify-content: space-between; gap: 56px; min-height: 760px; }
+.contact-lede h1 {
+  font-family: var(--font-contact);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--contact-deep);
+  margin: 0;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.contact-lede .lede-sub {
+  font-family: var(--font-contact);
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(0,45,47,0.72);
+  max-width: 44ch;
+  margin: 20px 0 0;
+}
+.lede-channels { display: flex; flex-direction: column; gap: 44px; }
+.channel { display: flex; align-items: center; gap: 24px; }
+.channel .ic {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid rgba(0,45,47,0.12);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--contact-deep);
+  box-shadow: 0 6px 16px -10px rgba(0,45,47,0.25);
+  flex-shrink: 0;
+}
+.channel .ic svg, .channel .ic img { width: 26px; height: 26px; display: block; }
+.channel .meta { display: flex; flex-direction: column; gap: 4px; }
+.channel .meta .label {
+  font-family: var(--font-contact);
+  font-size: 10px;
+  color: rgba(0,45,47,0.55);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.channel .meta .value {
+  font-family: var(--font-contact);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--contact-deep);
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+}
+.channel .meta .value.addr {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.channel .meta a.value:hover { color: var(--accent); }
+
+/* =============================================================
+   CONTACT CARD (right column)
+   ============================================================= */
+.contact-card {
+  background: var(--contact-bg);
+  border: 1px solid var(--contact-stroke);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 30px 60px -28px rgba(20,21,49,0.18), 0 12px 24px -16px rgba(20,21,49,0.12);
+  font-family: var(--font-contact);
+  position: relative;
+}
+
+/* Tab toggle */
+.tab-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--contact-stroke);
+  border-radius: 99px;
+  padding: 4px;
+  margin-bottom: 28px;
+  height: 60px;
+}
+.tab-toggle .thumb {
+  position: absolute;
+  top: 4px; left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  border-radius: 99px;
+  background: linear-gradient(180deg, #141531 0%, #292929 100%);
+  box-shadow: 0 8px 20px -10px rgba(20,21,49,0.45);
+  transition: transform .3s cubic-bezier(.4,.0,.2,1);
+  z-index: 0;
+}
+.tab-toggle[data-tab="contact"] .thumb { transform: translateX(100%); }
+.tab-toggle button {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-contact);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--contact-ink-strong);
+  background: transparent;
+  border-radius: 99px;
+  padding: 16px 24px;
+  transition: color .25s ease;
+  line-height: 1;
+}
+.tab-toggle button[aria-selected="true"] { color: #fff; }
+@media (max-width: 540px) {
+  .tab-toggle { height: 60px; }
+  .tab-toggle button { font-size: 16px; padding: 12px 16px; }
+}
+
+/* Form body --------------------------------------------------- */
+.form-body { display: flex; flex-direction: column; gap: 28px; }
+
+/* Field row */
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+@media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Underline input field */
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.field > label {
+  font-family: var(--font-contact);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--contact-ink);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.field .control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border-bottom: 1px solid var(--navy);
+  padding-bottom: 8px;
+}
+.field input,
+.field textarea,
+.field select,
+.field .fake-input {
+  font-family: var(--font-contact);
+  font-size: 16px;
+  color: var(--contact-ink-strong);
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  line-height: 1.4;
+}
+.field input::placeholder, .field textarea::placeholder, .field .fake-input.placeholder { color: rgba(41,41,41,0.4); }
+.field textarea { resize: none; min-height: 22px; }
+.field .control--multi { align-items: flex-start; min-height: 64px; }
+.field .control--multi textarea { min-height: 60px; }
+.field.is-error .control { border-bottom-color: #d33; }
+.field .err {
+  display: none;
+  font-size: 12px;
+  color: #d33;
+  margin-top: 6px;
+  font-weight: 500;
+}
+.field.is-error .err { display: block; }
+.field .icon-btn {
+  width: 24px; height: 24px;
+  color: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.field .icon-btn svg, .field .icon-btn img { width: 22px; height: 22px; display: block; }
+
+/* Service chips */
+.field-chips > label { margin-bottom: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-contact);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--contact-ink);
+  background: var(--contact-stroke);
+  border: 1px solid transparent;
+  border-radius: 99px;
+  padding: 12px 22px;
+  min-height: 48px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+  line-height: 1;
+}
+.chip:hover { background: #DEDFFF; }
+.chip[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* Phone field — flag + chevron */
+.phone-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+.flag {
+  width: 22px;
+  height: 14px;
+  border-radius: 2px;
+  overflow: hidden;
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+.flag svg { width: 100%; height: 100%; display: block; }
+.chev { width: 14px; height: 14px; color: var(--navy); }
+.chev svg { width: 100%; height: 100%; }
+
+/* Divider line between booking section and contact section */
+.book-divider {
+  height: 1px;
+  background: var(--contact-divider);
+  margin: 4px -30px;
+}
+
+/* Booking-only blocks — hide in contact mode; revert to natural display in book mode */
+.form-body[data-tab="contact"] .book-only { display: none; }
+
+/* Footer of the card: privacy + submit */
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+}
+.privacy {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-contact);
+  font-size: 13px;
+  color: var(--contact-muted);
+  line-height: 1.5;
+  max-width: 240px;
+  cursor: pointer;
+  user-select: none;
+}
+.privacy input { position: absolute; opacity: 0; pointer-events: none; }
+.privacy .box {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--contact-muted);
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+  transition: background .2s ease, border-color .2s ease;
+}
+.privacy .box svg { width: 12px; height: 12px; color: #fff; opacity: 0; transition: opacity .15s ease; }
+.privacy input:checked + .box { background: var(--navy); border-color: var(--navy); }
+.privacy input:checked + .box svg { opacity: 1; }
+.privacy.is-error .box { border-color: #d33; }
+
+.btn-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-contact);
+  font-weight: 500;
+  font-size: 20px;
+  color: #fff;
+  background: var(--navy);
+  border-radius: 99px;
+  padding: 14px 36px;
+  min-height: 52px;
+  min-width: 276px;
+  transition: background .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+.btn-send:hover { background: #1c1d3e; transform: translateY(-1px); box-shadow: 0 12px 24px -10px rgba(20,21,49,0.45); }
+.btn-send:active { transform: translateY(0); }
+.btn-send .arrow { transition: transform .2s ease; }
+.btn-send:hover .arrow { transform: translateX(3px); }
+
+@media (max-width: 540px) {
+  .card-foot { flex-direction: column; align-items: stretch; }
+  .privacy { max-width: none; }
+  .btn-send { width: 100%; min-width: 0; }
+}
+
+/* =============================================================
+   POPOVERS (date / time / timezone)
+   ============================================================= */
+.pop {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 10px);
+  left: 0;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 24px 48px -16px rgba(20,21,49,0.5), 0 8px 18px -8px rgba(20,21,49,0.4);
+  font-family: var(--font-contact);
+  min-width: 280px;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.pop.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.pop-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 10px; }
+.pop-head .title { font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 500; }
+.pop-head .nav { display: flex; gap: 6px; }
+.pop-head .nav button {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.85);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s ease;
+}
+.pop-head .nav button:hover { background: rgba(255,255,255,0.1); }
+.pop-head .nav svg { width: 14px; height: 14px; }
+
+/* Calendar */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal .dow {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.08em;
+  padding: 8px 0;
+}
+.cal .day {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.92);
+  background: rgba(255,255,255,0.03);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.cal .day:hover { background: rgba(255,255,255,0.12); }
+.cal .day.muted { color: rgba(255,255,255,0.22); cursor: default; }
+.cal .day.muted:hover { background: rgba(255,255,255,0.03); }
+.cal .day.is-today { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); }
+.cal .day.is-selected {
+  background: #fff;
+  color: var(--navy);
+  font-weight: 600;
+}
+.cal .day.is-disabled { color: rgba(255,255,255,0.2); cursor: default; }
+.cal .day.is-disabled:hover { background: rgba(255,255,255,0.03); }
+
+/* Time picker */
+.time-pop { min-width: 250px; max-height: 360px; overflow: hidden; display: flex; flex-direction: column; }
+.ampm {
+  display: inline-flex;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 2px;
+}
+.ampm button {
+  width: 32px; height: 22px;
+  font-family: var(--font-contact);
+  font-weight: 500;
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+  border-radius: 5px;
+  transition: background .15s ease;
+}
+.ampm button.is-active { background: rgba(255,255,255,0.12); color: #fff; }
+.time-list {
+  display: flex; flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.25) transparent;
+}
+.time-list::-webkit-scrollbar { width: 6px; }
+.time-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 99px; }
+.time-row {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.88);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.time-row:hover { background: rgba(255,255,255,0.08); }
+.time-row.is-selected { background: rgba(255,255,255,0.14); color: #fff; font-weight: 500; }
+
+/* Timezone */
+.tz-pop { min-width: 280px; max-height: 360px; display: flex; flex-direction: column; }
+.tz-list {
+  display: flex; flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.25) transparent;
+}
+.tz-list::-webkit-scrollbar { width: 6px; }
+.tz-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 99px; }
+.tz-row {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.88);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.tz-row:hover { background: rgba(255,255,255,0.08); }
+.tz-row.is-selected { background: rgba(255,255,255,0.14); color: #fff; font-weight: 500; }
+.tz-row .offset { font-size: 11px; color: rgba(255,255,255,0.55); }
+
+/* Country / phone-code popover */
+.cc-pop { min-width: 260px; max-height: 340px; display: flex; flex-direction: column; }
+.cc-list { display: flex; flex-direction: column; gap: 2px; padding: 2px; max-height: 280px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent; }
+.cc-list::-webkit-scrollbar { width: 6px; }
+.cc-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 99px; }
+.cc-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 6px;
+  font-size: 13px; color: rgba(255,255,255,0.88);
+  cursor: pointer;
+}
+.cc-row:hover { background: rgba(255,255,255,0.08); }
+.cc-row .flag { width: 22px; height: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
+.cc-row .name { flex: 1; }
+.cc-row .dial { color: rgba(255,255,255,0.55); font-size: 12px; }
+
+/* =============================================================
+   SUCCESS STATE (overlays the form)
+   ============================================================= */
+.contact-card .success-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  padding: 80px 30px;
+  min-height: 600px;
+}
+.contact-card.is-success .form-shell { display: none; }
+.contact-card.is-success .success-state { display: flex; }
+.success-state .badge {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.success-state .badge svg { width: 56px; height: 56px; color: var(--contact-stroke); }
+.success-state h2 {
+  font-family: var(--font-contact);
+  font-weight: 700;
+  font-size: 28px;
+  color: #000;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.success-state p {
+  font-family: var(--font-contact);
+  font-size: 16px;
+  color: #000;
+  margin: 0;
+}
+.success-state .again {
+  margin-top: 12px;
+  font-family: var(--font-contact);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.success-state .again:hover { text-decoration: underline; }
+
+/* =============================================================
+   MAP / OFFICE STRIP (light extra below the hero)
+   ============================================================= */
+.office-strip {
+  background: #fff;
+  padding: 64px 0 88px;
+}
+.office-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.office {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.office:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.office .tag {
+  display: inline-block;
+  font-family: var(--font-contact);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.office h3 {
+  font-family: var(--font-contact);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--contact-deep);
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.office .addr {
+  font-family: var(--font-contact);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--body);
+}
+.office .meta {
+  font-family: var(--font-contact);
+  font-size: 13px;
+  color: var(--meta);
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.office .meta .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ABA8E; box-shadow: 0 0 0 4px rgba(74,186,142,0.18); }
+@media (max-width: 880px) { .office-grid { grid-template-columns: 1fr; } }
+
+/* =============================================================
+   FOOTER — Figma rebuild (giant outlined wordmark)
+   ============================================================= */
+footer.site-foot {
+  position: relative;
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.site-foot .foot-stage {
+  position: relative;
+  min-height: 620px;
+  padding: 80px 0 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.site-foot .foot-wordmark {
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  transform: translateX(-50%);
+  width: clamp(720px, 92%, 1300px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.site-foot .foot-wordmark img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.site-foot .foot-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: auto auto 0;
+  padding: 280px 32px 0;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.site-foot .foot-center .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.05;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.site-foot .foot-center .tagline {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #fff;
+  margin: 0;
+  max-width: 620px;
+  text-wrap: pretty;
+}
+.site-foot .foot-rule {
+  position: relative;
+  z-index: 1;
+  height: 1px;
+  background: rgba(186,186,186,0.32);
+  margin: 56px auto 0;
+  width: calc(100% - 64px);
+  max-width: var(--container);
+}
+.site-foot .foot-base {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 18px 32px 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
+@media (max-width: 880px) {
+  .site-foot .foot-stage { min-height: 480px; padding: 60px 24px 24px; }
+  .site-foot .foot-center { padding-top: 200px; }
+  .site-foot .foot-base { justify-content: center; text-align: center; }
+  .site-foot .foot-wordmark { top: 24px; }
+}
+@media (max-width: 540px) {
+  .site-foot .foot-stage { min-height: 380px; }
+  .site-foot .foot-center { padding-top: 140px; }
+  .site-foot .foot-wordmark { top: 24px; width: 100%; }
+}
+
+/* =============================================================
+   RESPONSIVE for hero grid
+   ============================================================= */
+@media (max-width: 980px) {
+  .contact-hero .container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .contact-lede { min-height: 0; gap: 36px; }
+  .lede-channels { flex-direction: row; flex-wrap: wrap; gap: 24px 40px; }
+}
+@media (max-width: 540px) {
+  .contact-card { padding: 22px; border-radius: 14px; }
+  .book-divider { margin: 4px -22px; }
+  .lede-channels { flex-direction: column; gap: 28px; }
+}
+
+/* =============================================================
+   REVEAL
+   ============================================================= */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: 100ms; }
+.reveal.delay-2 { transition-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="./index.html" class="nav-brand" aria-label="Goti IoT home">
+      <img src="./logos/goti-iot.svg" alt="Goti IoT" />
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="./index.html#solutions">Solutions</a></li>
+        <li><a href="./index.html#features">Features</a></li>
+        <li><a href="./index.html#why">Why Us</a></li>
+        <li><a href="./contact.html" class="is-active">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#book" class="btn-primary">Book a Meeting</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="contact-hero">
+  <div class="container">
+
+    <!-- LEFT — headline + channels -->
+    <div class="contact-lede reveal">
+      <div>
+        <h1 style="font-size: 50px">Let&rsquo;s Talk About Your Requirements</h1>
+      </div>
+
+      <div class="lede-channels" style="gap: 25px">
+        <div class="channel">
+          <span class="ic" aria-hidden="true">
+            <img src="./assets/ic-phone.svg" alt="" />
+          </span>
+          <div class="meta">
+            <span class="label">Phone</span>
+            <a class="value" href="tel:+8801304808939" style="font-size: 14px">+880 1304-808939</a>
+            <a class="value" href="tel:+8801304812009" style="font-size: 14px">+880 1304-812009</a>
+          </div>
+        </div>
+
+        <div class="channel">
+          <span class="ic" aria-hidden="true">
+            <img src="./assets/ic-email.svg" alt="" />
+          </span>
+          <div class="meta">
+            <span class="label">Email</span>
+            <a class="value" href="mailto:info@kolpolok.com" style="font-size: 14px">info@kolpolok.com</a>
+          </div>
+        </div>
+
+        <div class="channel">
+          <span class="ic" aria-hidden="true">
+            <img src="./assets/ic-pin.svg" alt="" />
+          </span>
+          <div class="meta">
+            <span class="label">Office</span>
+            <span class="value addr" style="font-size: 14px">H#24/1, Level&minus;7, Shyamoli Square,<br/>Mirpur Road, Shyamoli, Dhaka&minus;1207</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — card -->
+    <article class="contact-card reveal delay-1" id="form-card" style="width: 600px">
+
+      <div class="form-shell">
+
+        <!-- Tab toggle -->
+        <div class="tab-toggle" role="tablist" data-tab="book" id="tabToggle">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true"  data-tab="book">Book a Meeting</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="contact">Contact Form</button>
+        </div>
+
+        <!-- The form itself -->
+        <form class="form-body" data-tab="book" id="contactForm" novalidate>
+
+          <!-- ===== BOOK A MEETING — date / timezone / time ===== -->
+          <div class="field book-only" style="position:relative;">
+            <label for="pickDate">Pick a date *</label>
+            <div class="control">
+              <span class="fake-input placeholder" id="pickDateValue">Select a date</span>
+              <button type="button" class="icon-btn" id="pickDateBtn" aria-label="Open calendar" aria-haspopup="dialog">
+                <img src="./assets/ic-calendar.svg" alt="" />
+              </button>
+            </div>
+            <span class="err" data-err="date">Please pick a date.</span>
+
+            <!-- Calendar popover -->
+            <div class="pop" id="calPop" role="dialog" aria-label="Pick a date">
+              <div class="pop-head">
+                <span class="title" id="calTitle">May 2026</span>
+                <div class="nav">
+                  <button type="button" id="calPrev" aria-label="Previous month">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3-4 5 4 5"/></svg>
+                  </button>
+                  <button type="button" id="calNext" aria-label="Next month">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 4 5-4 5"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="cal" id="calGrid"></div>
+            </div>
+          </div>
+
+          <div class="row-2 book-only">
+            <!-- Timezone -->
+            <div class="field" style="position:relative;">
+              <label for="tzInput">Your Timezone *</label>
+              <div class="control">
+                <span class="icon-btn" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                  </svg>
+                </span>
+                <span class="fake-input" id="tzValue">Asia/Kuala Lumpur</span>
+                <button type="button" class="icon-btn" id="tzBtn" aria-label="Change timezone">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              </div>
+
+              <div class="pop tz-pop" id="tzPop" role="listbox" aria-label="Timezone">
+                <div class="pop-head"><span class="title">Timezone</span></div>
+                <div class="tz-list" id="tzList"></div>
+              </div>
+            </div>
+
+            <!-- Time -->
+            <div class="field" style="position:relative;">
+              <label for="timeInput">Your Time *</label>
+              <div class="control">
+                <span class="fake-input placeholder" id="timeValue">Select a time</span>
+                <button type="button" class="icon-btn" id="timeBtn" aria-label="Pick a time">
+                  <img src="./assets/ic-clock.svg" alt="" />
+                </button>
+              </div>
+
+              <div class="pop time-pop" id="timePop" role="dialog" aria-label="Pick a time">
+                <div class="pop-head">
+                  <span class="title">Time</span>
+                  <div class="ampm" role="group" aria-label="AM or PM">
+                    <button type="button" class="is-active" data-ampm="AM">AM</button>
+                    <button type="button" data-ampm="PM">PM</button>
+                  </div>
+                </div>
+                <div class="time-list" id="timeList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-divider book-only" aria-hidden="true"></div>
+
+          <!-- ===== SHARED inputs ===== -->
+          <div class="field">
+            <label for="fullName">Full name *</label>
+            <div class="control">
+              <input type="text" id="fullName" name="fullName" autocomplete="name" />
+            </div>
+            <span class="err" data-err="fullName">Please enter your full name.</span>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="email">Email *</label>
+              <div class="control">
+                <input type="email" id="email" name="email" autocomplete="email" />
+              </div>
+              <span class="err" data-err="email">Please enter a valid email.</span>
+            </div>
+
+            <div class="field" style="position:relative;">
+              <label for="phone">WhatsApp/Telegram *</label>
+              <div class="control">
+                <button type="button" class="phone-trigger" id="ccBtn" aria-label="Change country code">
+                  <span class="flag" id="ccFlag" aria-hidden="true"></span>
+                  <span class="chev" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 9l6 6 6-6"/></svg>
+                  </span>
+                </button>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" />
+              </div>
+              <span class="err" data-err="phone">Please enter a phone number.</span>
+
+              <!-- Country popover -->
+              <div class="pop cc-pop" id="ccPop" role="listbox" aria-label="Country code">
+                <div class="pop-head"><span class="title">Country</span></div>
+                <div class="cc-list" id="ccList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message *</label>
+            <div class="control control--multi">
+              <textarea id="message" name="message" rows="3" placeholder="Tell us about your fleet operation&hellip;"></textarea>
+            </div>
+            <span class="err" data-err="message">Please share at least 10 characters.</span>
+          </div>
+
+          <!-- Footer: privacy + submit -->
+          <div class="card-foot">
+            <label class="privacy" id="privacyWrap">
+              <input type="checkbox" id="privacy" checked />
+              <span class="box" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 5"/></svg>
+              </span>
+              <span>I agree to the privacy policy and agree to be contacted.</span>
+            </label>
+
+            <button type="submit" class="btn-send">
+              Send Message <span class="arrow">&rarr;</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-state" id="successState" aria-live="polite">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2 21h3V11H2v10Zm19.5-10c-.83 0-1.5.67-1.5 1.5v.5h-5V9.5c0-1.93-1.57-3.5-3.5-3.5-.55 0-1 .45-1 1v3l-3 4v6.5c0 .55.45 1 1 1h9c.74 0 1.4-.4 1.74-1l2.5-5.5c.16-.35.26-.74.26-1.14V12.5c0-.83-.67-1.5-1.5-1.5Z"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Thanks for connecting with us.</h2>
+          <p>We&rsquo;ll get back to you as soon as possible.</p>
+        </div>
+        <button type="button" class="again" id="resetForm">Send another message &rarr;</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ OFFICE STRIP — removed per request ============================ -->
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-foot" aria-labelledby="footBrand">
+  <div class="foot-stage">
+    <span class="foot-wordmark" aria-hidden="true"><img src="./assets/foot-wordmark.svg" alt="" /></span>
+
+    <div class="foot-center">
+      <h2 class="brand" id="footBrand">Goti IoT</h2>
+      <p class="tagline" style="font-size: 18px">Enterprise telematics and AI-powered fleet intelligence for B2B operators worldwide. Built for the businesses that move the world.</p>
+    </div>
+
+    <div>
+      <div class="foot-rule" aria-hidden="true"></div>
+      <div class="foot-base">
+        <span>© 2025 Goti IoT. All rights reserved</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Reusable SVG flags -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Bangladesh -->
+    <symbol id="flag-bd" viewBox="0 0 22 14"><rect width="22" height="14" fill="#006A4E"/><circle cx="9.5" cy="7" r="4" fill="#F42A41"/></symbol>
+    <!-- USA -->
+    <symbol id="flag-us" viewBox="0 0 22 14"><rect width="22" height="14" fill="#fff"/><g fill="#B22234"><rect y="0"  width="22" height="1.08"/><rect y="2.16" width="22" height="1.08"/><rect y="4.31" width="22" height="1.08"/><rect y="6.46" width="22" height="1.08"/><rect y="8.62" width="22" height="1.08"/><rect y="10.77" width="22" height="1.08"/><rect y="12.92" width="22" height="1.08"/></g><rect width="9" height="7.54" fill="#3C3B6E"/></symbol>
+    <!-- UK -->
+    <symbol id="flag-gb" viewBox="0 0 22 14"><rect width="22" height="14" fill="#012169"/><path d="M0 0l22 14M22 0L0 14" stroke="#fff" stroke-width="2"/><path d="M0 0l22 14M22 0L0 14" stroke="#C8102E" stroke-width="1" clip-path="inset(0)"/><path d="M11 0v14M0 7h22" stroke="#fff" stroke-width="3"/><path d="M11 0v14M0 7h22" stroke="#C8102E" stroke-width="1.5"/></symbol>
+    <!-- India -->
+    <symbol id="flag-in" viewBox="0 0 22 14"><rect width="22" height="4.67" fill="#FF9933"/><rect y="4.67" width="22" height="4.66" fill="#fff"/><rect y="9.33" width="22" height="4.67" fill="#138808"/><circle cx="11" cy="7" r="1.2" fill="none" stroke="#000080" stroke-width="0.5"/></symbol>
+    <!-- Malaysia -->
+    <symbol id="flag-my" viewBox="0 0 22 14"><rect width="22" height="14" fill="#CC0001"/><g fill="#fff"><rect y="1"  width="22" height="1"/><rect y="3"  width="22" height="1"/><rect y="5"  width="22" height="1"/><rect y="7"  width="22" height="1"/><rect y="9"  width="22" height="1"/><rect y="11" width="22" height="1"/><rect y="13" width="22" height="1"/></g><rect width="11" height="8" fill="#000066"/><circle cx="3.5" cy="4" r="1.6" fill="#FFCC00"/></symbol>
+    <!-- UAE -->
+    <symbol id="flag-ae" viewBox="0 0 22 14"><rect width="3" height="14" fill="#FF0000"/><rect x="3" width="19" height="4.67" fill="#00732F"/><rect x="3" y="4.67" width="19" height="4.66" fill="#fff"/><rect x="3" y="9.33" width="19" height="4.67" fill="#000"/></symbol>
+    <!-- Singapore -->
+    <symbol id="flag-sg" viewBox="0 0 22 14"><rect width="22" height="7" fill="#EF3340"/><rect y="7" width="22" height="7" fill="#fff"/><circle cx="5" cy="3.5" r="2.4" fill="#fff"/><circle cx="6" cy="3.5" r="2.2" fill="#EF3340"/></symbol>
+  </defs>
+</svg>
+
+<!-- Speaker notes intentionally omitted -->
+<script src="./contact.js"></script>
+
+</body>
+</html>

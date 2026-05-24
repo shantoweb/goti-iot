@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goti IoT — Intelligent Fleet. Profitable Business.</title>
+<meta name="description" content="Goti IoT — enterprise-grade telematics and AI-powered fleet intelligence built exclusively for B2B operators. Smarter fleets, more profitable businesses." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* =============================================================
+   TOKENS
+   ============================================================= */
+:root {
+  --navy: #141531;
+  --navy-90: #1c1d3e;
+  --navy-80: #2a2b54;
+  --accent: #0057FF;
+  --accent-soft: #E6EEFF;
+  --accent-hover: #0046cc;
+  --bg: #FFFFFF;
+  --bg-alt: #F0F2F8;
+  --heading: #141531;
+  --body: #3D3F5C;
+  --meta: #6B7280;
+  --line: #E2E5F0;
+  --line-2: #E8EAF6;
+  --shadow-sm: 0 1px 2px rgba(20,21,49,0.04), 0 1px 3px rgba(20,21,49,0.06);
+  --shadow-md: 0 4px 12px rgba(20,21,49,0.06), 0 2px 4px rgba(20,21,49,0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(20,21,49,0.12), 0 8px 16px rgba(20,21,49,0.06);
+  --shadow-xl: 0 28px 56px -20px rgba(20,21,49,0.20), 0 12px 24px rgba(20,21,49,0.08);
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --container: 1240px;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+/* =============================================================
+   RESET + BASE
+   ============================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+p { margin: 0; text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* =============================================================
+   LAYOUT PRIMITIVES
+   ============================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+section { padding: 120px 0; position: relative; }
+@media (max-width: 768px) {
+  section { padding: 72px 0; }
+  .container { padding: 0 20px; }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.section-head { max-width: 760px; margin: 0 auto 64px; text-align: center; }
+.section-head h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin-bottom: 18px;
+}
+.section-head p {
+  font-size: 18px;
+  color: var(--body);
+  line-height: 1.55;
+}
+
+/* =============================================================
+   BUTTONS
+   ============================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  min-height: 48px;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0,87,255,0.24);
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(0,87,255,0.32); }
+.btn-outline-navy { color: var(--navy); border-color: var(--navy); background: transparent; }
+.btn-outline-navy:hover { background: var(--navy); color: #fff; transform: translateY(-1px); }
+.btn-outline-white { color: #fff; border-color: rgba(255,255,255,0.5); background: transparent; }
+.btn-outline-white:hover { background: #fff; color: var(--navy); border-color: #fff; }
+.btn .arrow { transition: transform .2s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* =============================================================
+   1. NAVBAR
+   ============================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  color: #fff;
+  transition: box-shadow .2s ease;
+  overflow: visible;
+}
+.nav.scrolled { box-shadow: 0 8px 24px rgba(20,21,49,0.18); }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 32px;
+  overflow: visible;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+/* LOGO: Replace logos/goti-iot.svg with logos/goti-iot.png if needed */
+.nav-brand img { height: 28px; width: auto; filter: brightness(0) invert(1); }
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  justify-content: center;
+}
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.82);
+  transition: color .2s ease;
+  position: relative;
+  padding: 6px 0;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta { display: flex; gap: 12px; align-items: center; flex-shrink: 0; padding-right: 2px; }
+.nav-cta .btn { padding: 10px 20px; font-size: 14px; min-height: 42px; box-shadow: none; }
+.nav-cta .btn-primary { box-shadow: 0 4px 14px rgba(0,87,255,0.28); }
+.nav-cta .btn-outline-white { color: #fff; border-color: rgba(255,255,255,0.4); }
+.nav-cta .btn-outline-white:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: #fff; }
+
+.nav-toggle { display: none; color: #fff; padding: 8px; }
+.nav-toggle svg { width: 26px; height: 26px; }
+
+@media (max-width: 1024px) {
+  .nav-links { gap: 24px; }
+  .nav-cta .btn-outline-white { display: none; }
+}
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-inner { height: 66px; }
+}
+
+/* mobile overlay nav */
+.mobile-nav {
+  position: fixed;
+  top: 66px; left: 0; right: 0;
+  background: var(--navy);
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  transform: translateY(-110%);
+  transition: transform .3s ease;
+  z-index: 99;
+}
+.mobile-nav.open { transform: translateY(0); }
+.mobile-nav ul { list-style: none; margin: 0 0 20px; padding: 0; }
+.mobile-nav li { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.mobile-nav a { color: #fff; font-family: var(--font-display); font-size: 17px; font-weight: 500; }
+.mobile-nav .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+/* =============================================================
+   2. HERO
+   ============================================================= */
+.hero {
+  min-height: 1080px;
+  padding: 100px 0 0;
+  position: relative;
+  overflow: hidden;
+  background: #101025;
+  color: #fff;
+}
+.hero::before {
+  /* faint dot grid */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero::after {
+  /* gradient overlay sits OVER the image: solid bg at top so headline area
+     is clean, fully transparent at bottom so the image's bottom edge is
+     visible at full detail. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #101025 0%, #101025 35%, rgba(16,16,37,0.95) 48%, rgba(16,16,37,0.55) 62%, rgba(16,16,37,0.15) 78%, transparent 92%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(0,87,255,0.18), transparent 65%);
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(0,87,255,0.15);
+  border: 1px solid rgba(0,87,255,0.35);
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: #6E9CFF;
+  margin-bottom: 28px;
+}
+.hero-tag .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(0,87,255,0.5);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,87,255,0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(0,87,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,87,255,0); }
+}
+.hero h1 {
+  font-size: clamp(40px, 5.8vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin-bottom: 24px;
+  color: #fff;
+  max-width: 16ch;
+}
+.hero h1 .accent {
+  background: linear-gradient(135deg, #6E9CFF 0%, #0057FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero .lead {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 640px;
+  margin: 0 auto 36px;
+  color: rgba(255,255,255,0.72);
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; justify-content: center; }
+.hero .btn-outline-navy {
+  color: #fff;
+  border-color: rgba(255,255,255,0.35);
+}
+.hero .btn-outline-navy:hover {
+  background: #fff;
+  color: var(--navy);
+  border-color: #fff;
+}
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: center;
+}
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.82);
+}
+.trust-item .check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(0,87,255,0.2);
+  color: #6E9CFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Hero bottom visual — anchored bottom-center, full visible at the bottom edge */
+.hero-visual-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.hero-visual-wrap img { max-width: 1400px; margin: 0 auto; }
+.hero-visual-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero dashboard illustration (legacy — removed) */
+.hero-viz {
+  position: relative;
+  height: 540px;
+}
+.viz-map {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f7f9ff 0%, #eef2ff 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.viz-map::before {
+  /* faint topographic / map grid */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20,21,49,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,21,49,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.7;
+}
+.viz-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(0,87,255,0.08), transparent 35%),
+    radial-gradient(circle at 78% 70%, rgba(74,186,142,0.08), transparent 38%);
+}
+.viz-routes {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+}
+.route-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 6;
+  opacity: 0.6;
+  animation: dash 18s linear infinite;
+}
+.route-line.alt { stroke: #4ABA8E; animation-duration: 22s; }
+.route-line.alt2 { stroke: #F26D24; animation-duration: 26s; opacity: 0.5; }
+@keyframes dash { to { stroke-dashoffset: -240; } }
+
+.vehicle {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,87,255,0.4), 0 0 0 0 rgba(0,87,255,0.4);
+  animation: vehiclePulse 2s ease-out infinite;
+}
+.vehicle.green { background: #4ABA8E; box-shadow: 0 4px 10px rgba(74,186,142,0.4), 0 0 0 0 rgba(74,186,142,0.4); animation-name: vehiclePulseGreen; }
+.vehicle.orange { background: #F26D24; box-shadow: 0 4px 10px rgba(242,109,36,0.4), 0 0 0 0 rgba(242,109,36,0.4); animation-name: vehiclePulseOrange; }
+@keyframes vehiclePulse {
+  0%, 100% { box-shadow: 0 4px 10px rgba(0,87,255,0.4), 0 0 0 0 rgba(0,87,255,0.4); }
+  50% { box-shadow: 0 4px 10px rgba(0,87,255,0.4), 0 0 0 14px rgba(0,87,255,0); }
+}
+@keyframes vehiclePulseGreen {
+  0%, 100% { box-shadow: 0 4px 10px rgba(74,186,142,0.4), 0 0 0 0 rgba(74,186,142,0.4); }
+  50% { box-shadow: 0 4px 10px rgba(74,186,142,0.4), 0 0 0 14px rgba(74,186,142,0); }
+}
+@keyframes vehiclePulseOrange {
+  0%, 100% { box-shadow: 0 4px 10px rgba(242,109,36,0.4), 0 0 0 0 rgba(242,109,36,0.4); }
+  50% { box-shadow: 0 4px 10px rgba(242,109,36,0.4), 0 0 0 14px rgba(242,109,36,0); }
+}
+.vehicle.v1 { animation: moveV1 18s linear infinite, vehiclePulse 2s ease-out infinite; offset-path: path("M 40 460 C 120 360, 240 380, 320 260 S 480 80, 580 120"); offset-rotate: 0deg; }
+.vehicle.v2 { animation: moveV2 22s linear infinite, vehiclePulseGreen 2s ease-out infinite; offset-path: path("M 60 100 C 180 140, 260 240, 380 240 S 540 360, 620 480"); }
+.vehicle.v3 { animation: moveV3 26s linear infinite, vehiclePulseOrange 2s ease-out infinite; offset-path: path("M 100 320 C 200 280, 280 320, 380 360 S 520 440, 600 320"); }
+@keyframes moveV1 { 0%{ offset-distance: 0%; } 100%{ offset-distance: 100%; } }
+@keyframes moveV2 { 0%{ offset-distance: 0%; } 100%{ offset-distance: 100%; } }
+@keyframes moveV3 { 0%{ offset-distance: 0%; } 100%{ offset-distance: 100%; } }
+
+/* floating stat cards */
+.stat-card {
+  position: absolute;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  padding: 14px 16px;
+  font-family: var(--font-display);
+  min-width: 160px;
+  animation: floaty 6s ease-in-out infinite;
+}
+.stat-card .label { font-size: 11px; font-weight: 600; color: var(--meta); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.stat-card .value { font-size: 22px; font-weight: 800; color: var(--heading); letter-spacing: -0.02em; }
+.stat-card .live { width: 7px; height: 7px; border-radius: 50%; background: #4ABA8E; box-shadow: 0 0 0 0 rgba(74,186,142,0.6); animation: pulse 1.6s infinite; }
+
+.stat-card.s1 { top: 24px; right: 28px; animation-delay: 0s; }
+.stat-card.s2 { top: 200px; left: 20px; animation-delay: 1.2s; }
+.stat-card.s3 { bottom: 30px; right: 40px; animation-delay: 2.4s; }
+.stat-card.s3 .value { color: #F26D24; }
+.stat-card.s2 .value { color: #4ABA8E; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* alert tag */
+.alert-tag {
+  position: absolute;
+  bottom: 130px;
+  left: 30px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-md);
+  animation: floaty 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+.alert-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: #F26D24; }
+
+/* scroll indicator */
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+.scroll-cue .arrow-down {
+  width: 26px; height: 40px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  border-radius: 14px;
+  position: relative;
+}
+.scroll-cue .arrow-down::after {
+  content: "";
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  width: 3px; height: 7px;
+  background: #6E9CFF;
+  border-radius: 2px;
+  animation: scrollDot 1.8s ease-in-out infinite;
+}
+@keyframes scrollDot {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  50% { transform: translate(-50%, 14px); opacity: 0.3; }
+  100% { transform: translate(-50%, 0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .hero { min-height: 720px; padding-top: 64px; }
+}
+
+/* =============================================================
+   3. SISTER CONCERNS / PLATFORM SUITE
+   ============================================================= */
+.suite-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.suite-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 402px;
+  background: #F6F8FF;
+  border-radius: 30px;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.suite-card:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -20px rgba(20,21,49,0.12); }
+
+.suite-card .suite-text {
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+}
+.suite-card .suite-logo {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.suite-card .suite-logo img {
+  height: 100%;
+  width: auto;
+}
+.suite-card h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #000;
+  margin: 0 0 18px;
+  max-width: 14ch;
+}
+.suite-card p {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #373636;
+  margin: 0;
+  max-width: 56ch;
+}
+
+/* right side visual */
+.suite-visual {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+.suite-visual::before { content: none; }
+.suite-shot {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: auto;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* VTS phones row — legacy (no longer used) */
+.suite-phones-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.suite-phones-wrap::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1.4 / 1;
+  border-radius: 50%;
+  background: #F6F8FF;
+  z-index: 0;
+}
+.suite-phones {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  z-index: 1;
+}
+.suite-phones .phone {
+  width: 142px;
+  height: 312px;
+  border-radius: 18px;
+  background-size: cover;
+  background-position: center;
+  background-image: url('./assets/suite-vts-phone.png');
+  box-shadow: 0 14px 28px -10px rgba(20,21,49,0.18), 0 4px 8px rgba(20,21,49,0.06);
+}
+.suite-phones .phone.p1 { background-position: 0% center; transform: translateY(10px); }
+.suite-phones .phone.p2 { transform: translateY(-12px); z-index: 2; }
+.suite-phones .phone.p3 { background-position: 100% center; transform: translateY(10px); }
+
+@media (max-width: 980px) {
+  .suite-card { grid-template-columns: 1fr; min-height: 0; }
+  .suite-card .suite-text { padding: 36px; }
+  .suite-visual { min-height: 320px; }
+  .suite-shot { width: 88%; }
+}
+@media (max-width: 560px) {
+  .suite-card { border-radius: 20px; }
+  .suite-card .suite-text { padding: 28px; }
+  .suite-visual { min-height: 240px; }
+}
+
+/* =============================================================
+   4. WHO WE SERVE
+   ============================================================= */
+.serve-section { background: var(--bg-alt); }
+.serve-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 56px;
+}
+.serve-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.serve-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.serve-card:hover .serve-arrow img { transform: translateX(4px); }
+.serve-text { display: flex; flex-direction: column; gap: 12px; }
+.serve-arrow {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+}
+.serve-arrow img {
+  width: 40px;
+  height: 40px;
+  display: block;
+  transition: transform .25s ease;
+}
+.serve-card h3 { font-size: 22px; margin: 0; }
+.serve-card p { font-size: 15px; line-height: 1.6; margin: 0; }
+
+.callout-strip {
+  background: transparent;
+  color: var(--heading);
+  border-radius: 0;
+  padding: 16px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: visible;
+}
+.callout-strip::before {
+  content: none;
+}
+.callout-strip .icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.callout-strip .icon svg { width: 36px; height: 36px; }
+.callout-strip p {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--body);
+  position: relative;
+  z-index: 1;
+}
+.callout-strip p .hi { color: var(--accent); font-weight: 700; }
+
+@media (max-width: 880px) {
+  .serve-grid { grid-template-columns: 1fr; }
+  .callout-strip { flex-direction: column; align-items: flex-start; padding: 28px; }
+  .callout-strip p { font-size: 16px; }
+}
+
+/* =============================================================
+   5. KEY FEATURES (4x2)
+   ============================================================= */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.feat-tile {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: transform .2s ease, box-shadow .25s ease, border-color .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.feat-tile::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.feat-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.feat-tile:hover::before { transform: scaleX(1); }
+.feat-tile .ic {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.feat-tile .ic svg, .feat-tile .ic img { width: 26px; height: 26px; display: block; }
+.feat-tile h4 { font-size: 17px; margin-bottom: 8px; }
+.feat-tile p { font-size: 14px; line-height: 1.55; color: var(--body); }
+
+@media (max-width: 980px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .feat-grid { grid-template-columns: 1fr; } }
+
+/* =============================================================
+   6. TABBED FEATURES
+   ============================================================= */
+.tabs-section { background: var(--bg-alt); }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  max-width: 100%;
+  margin: 0 auto 40px;
+  box-shadow: none;
+}
+.tab {
+  flex: 0 0 auto;
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--meta);
+  background: transparent;
+  border-radius: 999px;
+  transition: background .2s ease, color .2s ease;
+  white-space: nowrap;
+  position: relative;
+}
+.tab:hover { color: var(--navy); background: rgba(20,21,49,0.05); }
+.tab.active {
+  background: var(--navy);
+  color: #fff;
+}
+.tab.active::after { content: none; }
+
+.tab-panel {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: var(--shadow-sm);
+}
+.tab-panel.active { display: grid; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.tab-panel h3 { font-size: 28px; margin-bottom: 12px; }
+.tab-panel > div > p { font-size: 16px; margin-bottom: 24px; }
+.tab-panel ul { list-style: none; padding: 0; margin: 0; }
+.tab-panel li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  font-size: 15px;
+  color: var(--body);
+  line-height: 1.5;
+}
+.tab-panel li::before {
+  content: "";
+  flex-shrink: 0;
+  margin-top: 4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'><path d='M3 8l3.5 3.5L13 5' stroke='%230057FF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 12px no-repeat;
+}
+.tab-panel li strong { color: var(--heading); font-weight: 600; }
+
+/* tab illustrations */
+.tab-illus {
+  position: relative;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.tab-illus .tab-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+  background: linear-gradient(135deg, #f7f9ff, #eef2ff);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.tab-illus .mini-card {
+  position: absolute;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-display);
+}
+.mini-card .lbl { font-size: 10px; color: var(--meta); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.mini-card .val { font-size: 20px; font-weight: 800; color: var(--heading); letter-spacing: -0.02em; }
+.mini-card .sub { font-size: 11px; color: #4ABA8E; font-weight: 600; margin-top: 2px; }
+
+/* tab 1 illus: mini map */
+.illus-map {
+  position: absolute;
+  inset: 16px;
+  background-image:
+    linear-gradient(rgba(20,21,49,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,21,49,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-radius: 8px;
+}
+.illus-map .pin { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(0,87,255,0.15); }
+.illus-map .pin.p1 { top: 30%; left: 20%; }
+.illus-map .pin.p2 { top: 55%; left: 50%; background: #4ABA8E; box-shadow: 0 0 0 4px rgba(74,186,142,0.15); }
+.illus-map .pin.p3 { top: 25%; left: 70%; background: #F26D24; box-shadow: 0 0 0 4px rgba(242,109,36,0.15); }
+.illus-map .pin.p4 { top: 75%; left: 30%; }
+
+/* tab 2: driver score gauge */
+.gauge {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px; height: 180px;
+}
+.gauge svg { transform: rotate(-90deg); }
+.gauge .track { stroke: #E2E5F0; }
+.gauge .fill { stroke: var(--accent); stroke-dasharray: 220 314; stroke-linecap: round; animation: gaugeIn 1.5s ease forwards; }
+@keyframes gaugeIn { from { stroke-dasharray: 0 314; } }
+.gauge .score-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+}
+.gauge .score-text .n { font-size: 44px; font-weight: 800; color: var(--heading); letter-spacing: -0.03em; }
+.gauge .score-text .l { font-size: 11px; color: var(--meta); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* tab 3: bar chart */
+.chart {
+  position: absolute;
+  inset: 30px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 20px;
+}
+.chart .bar {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  opacity: 0.85;
+  transition: opacity .2s ease;
+}
+.chart .bar.alt { background: var(--navy); }
+.chart .bar:hover { opacity: 1; }
+.chart .bar::after {
+  content: attr(data-l);
+  position: absolute;
+  bottom: -22px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--meta);
+}
+
+/* tab 4: document cards */
+.doc-stack {
+  position: absolute;
+  inset: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  justify-content: center;
+}
+.doc-row {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  box-shadow: var(--shadow-sm);
+}
+.doc-row .icon { width: 32px; height: 32px; border-radius: 6px; background: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
+.doc-row .text { flex: 1; }
+.doc-row .text .title { font-weight: 600; color: var(--heading); }
+.doc-row .text .meta { font-size: 11px; color: var(--meta); }
+.doc-row .pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 100px;
+}
+.doc-row .pill.ok { background: rgba(74,186,142,0.12); color: #2c9a6c; }
+.doc-row .pill.warn { background: rgba(242,109,36,0.12); color: #c8520c; }
+.doc-row .pill.alert { background: rgba(232,68,68,0.12); color: #c43030; }
+
+.lang-row { display: flex; gap: 10px; margin-top: 18px; }
+.lang-row .flag { font-size: 22px; }
+
+@media (max-width: 880px) {
+  .tabs { flex-wrap: wrap; }
+  .tab { font-size: 13px; padding: 10px 12px; flex-basis: 45%; }
+  .tab-panel { grid-template-columns: 1fr; padding: 28px; gap: 32px; }
+  .tab-illus { height: 280px; }
+  .org-chart { transform: scale(.9); }
+}
+
+/* Org-chart illustration for Management & HR tab */
+.org-chart {
+  position: absolute;
+  inset: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.org-tier {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+}
+.org-tier.mid { gap: 24px; }
+.org-node {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px 10px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  min-width: 88px;
+}
+.org-node .av {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin: 0 auto 8px;
+}
+.org-node.lead { background: var(--navy); color: #fff; border-color: var(--navy); }
+.org-node.lead .av { background: rgba(255,255,255,0.14); color: #fff; }
+.org-node .name {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  letter-spacing: 0.02em;
+}
+.org-line {
+  width: 1px;
+  height: 28px;
+  background: var(--line);
+}
+
+/* =============================================================
+   7. WHY US
+   ============================================================= */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 72px;
+  padding: 40px 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.stat {
+  text-align: center;
+  position: relative;
+}
+.stat + .stat::before {
+  content: "";
+  position: absolute;
+  left: -12px; top: 14px; bottom: 14px;
+  width: 1px;
+  background: var(--line);
+}
+.stat .num {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat .label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--body);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 56px;
+}
+.trust-card {
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--line);
+  border-radius: 0;
+  padding: 4px 0 4px 24px;
+  box-shadow: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.trust-card:hover { transform: translateX(2px); border-left-color: var(--accent); }
+.trust-card .ic { display: none; }
+.trust-card h4 { font-size: 18px; margin-bottom: 10px; }
+.trust-card p { font-size: 14px; line-height: 1.6; }
+
+.quote-card {
+  background: #F5F7FF;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  position: relative;
+}
+.quote-card .q-mark {
+  position: absolute;
+  top: 16px; right: 28px;
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.18;
+  font-weight: 800;
+}
+.quote-card blockquote {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+}
+.quote-card .who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--body);
+}
+.quote-card .avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+@media (max-width: 980px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .stat + .stat::before { display: none; }
+  .trust-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================
+   8. CTA BAND
+   ============================================================= */
+.cta-band {
+  background: var(--navy);
+  color: #fff;
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+    radial-gradient(circle at 80% 50%, rgba(0,87,255,0.22), transparent 50%);
+  background-size: 32px 32px, auto;
+}
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+.cta-inner h2 {
+  color: #fff;
+  font-size: clamp(28px, 3.5vw, 44px);
+  margin-bottom: 10px;
+}
+.cta-inner p { color: rgba(255,255,255,0.78); font-size: 17px; max-width: 540px; }
+.cta-actions { display: flex; gap: 12px; flex-shrink: 0; }
+@media (max-width: 880px) {
+  .cta-inner { flex-direction: column; align-items: flex-start; }
+  .cta-actions { width: 100%; flex-wrap: wrap; }
+}
+
+/* =============================================================
+   9. CLIENTS
+   ============================================================= */
+.marquee-wrap {
+  overflow: hidden;
+  position: relative;
+  margin: 0 -32px 64px;
+  padding: 4px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 12px)); }
+}
+.client-logo {
+  width: 220px;
+  height: 90px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 14px 22px;
+}
+.client-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.78;
+  transition: filter .25s ease, opacity .25s ease;
+}
+.client-logo:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.testimonial-slider {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.testimonial-viewport {
+  overflow: hidden;
+}
+.testimonial-track {
+  display: flex;
+  transition: transform .55s cubic-bezier(.2,.7,.3,1);
+  will-change: transform;
+}
+.testimonial-track > .testimonial {
+  flex: 0 0 100%;
+  margin: 0;
+}
+.testimonial {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 24px 8px 8px;
+  box-shadow: none;
+  text-align: center;
+}
+.stars { color: #F4B400; font-size: 18px; margin-bottom: 24px; letter-spacing: 3px; }
+.testimonial blockquote {
+  margin: 0 0 32px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--heading);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.testimonial .who {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-top: none;
+  padding-top: 0;
+}
+.testimonial .avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+}
+.testimonial .who > div:last-child { text-align: left; }
+.testimonial .name { font-family: var(--font-display); font-weight: 600; color: var(--heading); font-size: 17px; }
+.testimonial .title { font-size: 14px; color: var(--meta); }
+
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.testimonial-dots button {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  padding: 0;
+  transition: background .25s ease, transform .25s ease, width .25s ease;
+  cursor: pointer;
+}
+.testimonial-dots button:hover { background: #C8CCDB; }
+.testimonial-dots button[aria-selected="true"] {
+  background: var(--accent);
+  width: 28px;
+  border-radius: 99px;
+}
+
+@media (max-width: 760px) {
+  .testimonial { padding: 16px 4px 4px; }
+  .testimonial blockquote { font-size: 20px; margin-bottom: 24px; }
+  .testimonial .who { flex-direction: column; gap: 10px; }
+  .testimonial .who > div:last-child { text-align: center; }
+}
+
+/* =============================================================
+   10. CONTACT
+   ============================================================= */
+.contact-section { background: var(--bg-alt); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.contact-form {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--heading);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,87,255,0.12);
+}
+.field.error input, .field.error select, .field.error textarea {
+  border-color: #d33;
+  box-shadow: 0 0 0 3px rgba(211,51,51,0.08);
+}
+.field .err-msg {
+  display: none;
+  font-size: 12px;
+  color: #d33;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.field.error .err-msg { display: block; }
+.contact-form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+.form-success {
+  display: none;
+  padding: 14px 16px;
+  background: rgba(74,186,142,0.12);
+  border: 1px solid rgba(74,186,142,0.3);
+  border-radius: 10px;
+  color: #2c7a55;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.form-success.show { display: block; }
+
+/* contact details */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.contact-info h3 { font-size: 22px; margin-bottom: 12px; }
+.info-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+}
+.info-item .ic {
+  width: 44px; height: 44px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.info-item .ic svg { width: 22px; height: 22px; }
+.info-item .lbl { font-size: 12px; color: var(--meta); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-display); }
+.info-item .val { font-family: var(--font-display); font-weight: 500; color: var(--heading); font-size: 16px; }
+
+.socials { display: flex; gap: 10px; margin-top: 4px; }
+.socials a {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s ease, transform .2s ease;
+}
+.socials a:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.socials svg { width: 18px; height: 18px; }
+
+.map-placeholder {
+  margin-top: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.map-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20,21,49,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,21,49,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.map-placeholder .pin-big {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 4px solid #fff;
+  box-shadow: 0 4px 12px rgba(0,87,255,0.3), 0 0 0 0 rgba(0,87,255,0.4);
+  animation: pulse 2s infinite;
+  position: relative;
+  z-index: 1;
+}
+.map-placeholder .map-lbl {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 880px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 28px; }
+}
+
+/* =============================================================
+   11. FOOTER — Figma rebuild (giant outlined wordmark)
+   ============================================================= */
+footer.site-foot {
+  position: relative;
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.site-foot .foot-stage {
+  position: relative;
+  min-height: 620px;
+  padding: 80px 0 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.site-foot .foot-wordmark {
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  transform: translateX(-50%);
+  width: clamp(720px, 92%, 1300px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.site-foot .foot-wordmark img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.site-foot .foot-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: auto auto 0;
+  padding: 280px 32px 0;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.site-foot .foot-center .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.05;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.site-foot .foot-center .tagline {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #fff;
+  margin: 0;
+  max-width: 620px;
+  text-wrap: pretty;
+}
+.site-foot .foot-rule {
+  position: relative;
+  z-index: 1;
+  height: 1px;
+  background: rgba(186,186,186,0.32);
+  margin: 56px 32px 0;
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  width: calc(100% - 64px);
+}
+.site-foot .foot-base {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 18px 32px 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
+@media (max-width: 880px) {
+  .site-foot .foot-stage { min-height: 480px; padding: 60px 24px 24px; }
+  .site-foot .foot-center { padding-top: 200px; }
+  .site-foot .foot-base { justify-content: center; text-align: center; }
+  .site-foot .foot-wordmark { top: 24px; }
+}
+@media (max-width: 540px) {
+  .site-foot .foot-stage { min-height: 380px; }
+  .site-foot .foot-center { padding-top: 140px; }
+  .site-foot .foot-wordmark { top: 24px; width: 100%; }
+}
+
+/* =============================================================
+   SCROLL REVEAL
+   ============================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: 80ms; }
+.reveal.delay-2 { transition-delay: 160ms; }
+.reveal.delay-3 { transition-delay: 240ms; }
+.reveal.delay-4 { transition-delay: 320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ 1. NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-brand" aria-label="Goti IoT home">
+      <!-- LOGO: Replace this img with <img src="./logos/goti-iot.png" alt="Goti IoT"> -->
+      <img src="./logos/goti-iot.svg" alt="Goti IoT" />
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="./contact.html#book" class="btn btn-primary">Book a Meeting</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ 2. HERO ============================ -->
+<section class="hero" id="top" style="height: 1080px">
+  <div class="container">
+    <div class="hero-inner reveal">
+      <h1>Power Your Fleet. <span class="accent">Own the Road.</span></h1>
+      <p class="lead">Goti IoT delivers enterprise-grade telematics and AI-powered fleet intelligence — built exclusively for B2B operators who demand smarter operations and more profitable businesses.</p>
+      <div class="hero-ctas">
+        <a href="./contact.html#book" class="btn btn-primary">Request a Free Demo <span class="arrow">→</span></a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item"><span class="check">✓</span> 10 Years Experience</span>
+        <span class="trust-item"><span class="check">✓</span> 60+ Team Members</span>
+        <span class="trust-item"><span class="check">✓</span> 98% Satisfaction</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero bottom visual -->
+  <div class="hero-visual-wrap">
+    <img src="./assets/hero-visual.png" alt="Connected fleet — overhead view of vehicles tracked on a city map" />
+  </div>
+</section>
+
+<!-- ============================ 3. SISTER CONCERNS ============================ -->
+<section id="solutions">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Platform Suite</span>
+      <h2>Three Powerful Products.<br/>One Intelligent Ecosystem.</h2>
+      <p>Goti IoT is the parent platform. Three specialized products work together to cover every dimension of fleet intelligence.</p>
+    </div>
+
+    <div class="suite-stack">
+      <article class="suite-card vms reveal">
+        <div class="suite-text">
+          <div class="suite-logo">
+            <!-- LOGO: Replace with <img src="./logos/goti-vms.png" alt="Goti VMS"> -->
+            <img src="./logos/goti-vms.svg" alt="Goti VMS" />
+          </div>
+          <div>
+            <h3>Vehicle Management System</h3>
+            <p>End-to-end fleet lifecycle management — maintenance scheduling, document compliance, cost tracking, and spare parts inventory, all unified in one platform.</p>
+          </div>
+        </div>
+        <div class="suite-visual">
+          <img class="suite-shot" src="./assets/img_vms.png" alt="Goti VMS dashboard" />
+        </div>
+      </article>
+
+      <article class="suite-card vts reveal">
+        <div class="suite-text">
+          <div class="suite-logo">
+            <!-- LOGO: Replace with <img src="./logos/goti-vts.png" alt="Goti VTS"> -->
+            <img src="./logos/goti-vts.svg" alt="Goti VTS" />
+          </div>
+          <div>
+            <h3>Vehicle Tracking System</h3>
+            <p>Real-time GPS tracking, live sensor alerts, trip history, driver monitoring, and full telematics visibility and control across your entire fleet.</p>
+          </div>
+        </div>
+        <div class="suite-visual">
+          <img class="suite-shot" src="./assets/img_vts.png" alt="Goti VTS mobile app" />
+        </div>
+      </article>
+
+      <article class="suite-card gps reveal">
+        <div class="suite-text">
+          <div class="suite-logo">
+            <!-- LOGO: Replace with <img src="./logos/goti-gps.png" alt="Goti GPS"> -->
+            <img src="./logos/goti-gps.svg" alt="Goti GPS" />
+          </div>
+          <div>
+            <h3 style="font-family: &quot;Plus Jakarta Sans&quot;">GPS Intelligence</h3>
+            <p>Precision location analytics, multi-zone geofencing, geospatial reporting, and route intelligence for smarter fleet decisions at any scale.</p>
+          </div>
+        </div>
+        <div class="suite-visual">
+          <img class="suite-shot" src="./assets/img_gps.png" alt="Goti GPS live map" />
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 4. WHO WE SERVE ============================ -->
+<section class="serve-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who We Serve</span>
+      <h2>Built Exclusively for B2B Fleet Operations</h2>
+      <p>We do not serve consumers. We serve the businesses that do. Goti IoT is the intelligence layer behind profitable fleet operations — already powering major companies across multiple industries worldwide.</p>
+    </div>
+
+    <div class="serve-grid">
+      <article class="serve-card reveal" style="height: 440px">
+        <div class="serve-text">
+          <h3>Commercial Fleets</h3>
+          <p>Logistics, delivery, and transport companies reducing costs and maximizing vehicle uptime through unified telematics and AI-driven dispatch.</p>
+        </div>
+        <span class="serve-arrow" aria-hidden="true">
+          <img src="./assets/arrow-right-circle.svg" alt="" />
+        </span>
+      </article>
+
+      <article class="serve-card reveal delay-1" style="height: 440px">
+        <div class="serve-text">
+          <h3>Corporate Fleets</h3>
+          <p>Enterprises managing employee, executive, and service vehicles at scale &mdash; with full accountability, security, and reporting across every region.</p>
+        </div>
+        <span class="serve-arrow" aria-hidden="true">
+          <img src="./assets/arrow-right-circle.svg" alt="" />
+        </span>
+      </article>
+
+      <article class="serve-card reveal delay-2" style="height: 440px">
+        <div class="serve-text">
+          <h3>VTS Providers</h3>
+          <p>Tracking resellers and platform operators who power their own B2C clients using Goti IoT as the reliable, white-label backend infrastructure.</p>
+        </div>
+        <span class="serve-arrow" aria-hidden="true">
+          <img src="./assets/arrow-right-circle.svg" alt="" />
+        </span>
+      </article>
+    </div>
+
+    <div class="callout-strip reveal">
+      <div class="icon" style="color: rgb(0, 87, 255)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+      </div>
+      <p>We power <span class="hi">the platforms that power businesses</span> — already serving major B2B companies across commercial, corporate, and VTS sectors worldwide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5. KEY FEATURES (4x2) ============================ -->
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Capabilities</span>
+      <h2>Everything Your Fleet Needs. In One Platform.</h2>
+      <p>From live tracking to AI route optimization — every tool to run a smarter, more profitable fleet operation.</p>
+    </div>
+
+    <div class="feat-grid">
+      <article class="feat-tile reveal">
+        <div class="ic"><img src="./assets/cap-telematics.svg" alt="" /></div>
+        <h4>Telematics Platform</h4>
+        <p>Unified data from every vehicle, every sensor, every moment.</p>
+      </article>
+      <article class="feat-tile reveal delay-1">
+        <div class="ic"><img src="./assets/cap-route.svg" alt="" /></div>
+        <h4>AI Route Optimization</h4>
+        <p>Reduce fuel costs and delivery time automatically with intelligent routing.</p>
+      </article>
+      <article class="feat-tile reveal delay-2">
+        <div class="ic"><img src="./assets/cap-driver.svg" alt="" /></div>
+        <h4>Driver Monitoring</h4>
+        <p>Behavior scoring, real-time alerts, and full driver accountability tools.</p>
+      </article>
+      <article class="feat-tile reveal delay-3">
+        <div class="ic"><img src="./assets/cap-geofencing.svg" alt="" /></div>
+        <h4>Smart Geofencing</h4>
+        <p>Real-time zone entry/exit alerts with multi-zone boundary management.</p>
+      </article>
+      <article class="feat-tile reveal">
+        <div class="ic"><img src="./assets/cap-fuel.svg" alt="" /></div>
+        <h4>Fuel Management</h4>
+        <p>Monitor consumption, detect anomalies, and eliminate waste.</p>
+      </article>
+      <article class="feat-tile reveal delay-1">
+        <div class="ic"><img src="./assets/cap-doc.svg" alt="" /></div>
+        <h4>Document Reminders</h4>
+        <p>Never miss a license, insurance, or permit renewal date again.</p>
+      </article>
+      <article class="feat-tile reveal delay-2">
+        <div class="ic"><img src="./assets/cap-parts.svg" alt="" /></div>
+        <h4>Spare Parts Inventory</h4>
+        <p>Integrated parts tracking, usage history, and requisition workflow.</p>
+      </article>
+      <article class="feat-tile reveal delay-3">
+        <div class="ic"><img src="./assets/cap-api.svg" alt="" /></div>
+        <h4>API Integrations</h4>
+        <p>Connect Goti IoT seamlessly to any existing ERP, CRM, or business system.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 6. TABBED FEATURES ============================ -->
+<section class="tabs-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Deep Dive</span>
+      <h2>Deep Capabilities. Real Results.</h2>
+      <p>Goti IoT goes far beyond simple tracking. Here is everything inside the platform.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist">
+      <button class="tab active" role="tab" data-tab="1">Tracking &amp; Intelligence</button>
+      <button class="tab" role="tab" data-tab="2">Management &amp; HR</button>
+      <button class="tab" role="tab" data-tab="3">Driver</button>
+      <button class="tab" role="tab" data-tab="4">Finance &amp; Operations</button>
+      <button class="tab" role="tab" data-tab="5">Documents Management</button>
+    </div>
+
+    <!-- Tab 1 -->
+    <div class="tab-panel active" data-panel="1" role="tabpanel">
+      <div>
+        <h3>Live Tracking &amp; Intelligence</h3>
+        <p>Total visibility into every vehicle and asset, every second of the day.</p>
+        <ul>
+          <li><div><strong>Live Vehicle Tracking</strong> — real-time map view across your entire fleet.</div></li>
+          <li><div><strong>Nearby Vehicle Finder</strong> — dispatch the closest unit to any job.</div></li>
+          <li><div><strong>Trip History &amp; Playback</strong> — full journey replay with timestamps.</div></li>
+          <li><div><strong>Sensor Alerts</strong> — temperature, door, ignition, shock, vibration.</div></li>
+          <li><div><strong>Overspeed Detection</strong> — instant notifications on every breach.</div></li>
+          <li><div><strong>Camera Footage</strong> — dashcam and CCTV integration unified.</div></li>
+        </ul>
+      </div>
+      <div class="tab-illus">
+        <img class="tab-img" src="./assets/deep-tracking.jpg" alt="Live Tracking & Intelligence" />
+      </div>
+    </div>
+
+    <!-- Tab 2 -->
+    <div class="tab-panel" data-panel="2" role="tabpanel">
+      <div>
+        <h3>Management &amp; HR</h3>
+        <p>Org-wide control over people, roles and approvals — every layer of your business, in one place.</p>
+        <ul>
+          <li><div><strong>Multi-Layer Access Control</strong> — Management, Manager, Operator and Driver hierarchy with granular permissions.</div></li>
+          <li><div><strong>Employee Records &amp; Roles</strong> — a single source of truth for everyone in your organization.</div></li>
+          <li><div><strong>Department &amp; Team Management</strong> — structure teams, assign managers, track headcount.</div></li>
+          <li><div><strong>Payroll &amp; Compensation</strong> — salary, allowances, bonuses calculated and exportable.</div></li>
+          <li><div><strong>Internal Notifications &amp; Tasks</strong> — push announcements, assignments and approvals across the company.</div></li>
+          <li><div><strong>Performance Reviews</strong> — quarterly reviews, KPI tracking, manager sign-off.</div></li>
+        </ul>
+      </div>
+      <div class="tab-illus">
+        <img class="tab-img" src="./assets/deep-mgmt.png" alt="Management & HR" />
+      </div>
+    </div>
+
+    <!-- Tab 3 — Driver -->
+    <div class="tab-panel" data-panel="3" role="tabpanel">
+      <div>
+        <h3>Driver Management</h3>
+        <p>Every driver scored, tracked, and accountable — turn behaviour into measurable ROI.</p>
+        <ul>
+          <li><div><strong>Driver Behavior Analysis</strong> — scoring on speed, braking, acceleration, idling.</div></li>
+          <li><div><strong>Driver Rating System</strong> — reward top performers, coach the rest.</div></li>
+          <li><div><strong>Attendance Tracking</strong> — automatic check-in via vehicle data.</div></li>
+          <li><div><strong>Trip Assignment &amp; Acknowledgement</strong> — push trips to drivers and capture acceptance.</div></li>
+          <li><div><strong>Payment Management</strong> — drivers paid by trip, hour, or distance.</div></li>
+          <li><div><strong>Driver Mobile App</strong> — receive jobs, navigate, log issues from the cab.</div></li>
+        </ul>
+      </div>
+      <div class="tab-illus">
+        <img class="tab-img" src="./assets/deep-driver.png" alt="Driver" />
+      </div>
+    </div>
+
+    <!-- Tab 4 — Finance & Operations -->
+    <div class="tab-panel" data-panel="4" role="tabpanel">
+      <div>
+        <h3>Finance &amp; Operations</h3>
+        <p>Every dollar tracked. Every route optimized. Every maintenance event accounted for.</p>
+        <ul>
+          <li><div><strong>Vehicle Expense Tracking</strong> — cost-per-vehicle, cost-per-km.</div></li>
+          <li><div><strong>Maintenance Alerts &amp; Cost Analysis</strong> — preventive, predictive, planned.</div></li>
+          <li><div><strong>Fuel Monitoring &amp; Reporting</strong> — anomaly detection, theft prevention.</div></li>
+          <li><div><strong>Invoice Creation</strong> — auto-generated billing per trip or contract.</div></li>
+          <li><div><strong>Route Planning &amp; Assignment</strong> — dispatch with optimization engine.</div></li>
+        </ul>
+      </div>
+      <div class="tab-illus">
+        <img class="tab-img" src="./assets/deep-finance.png" alt="Finance & Operations" />
+      </div>
+    </div>
+
+    <!-- Tab 5 — Documents Management -->
+    <div class="tab-panel" data-panel="5" role="tabpanel">
+      <div>
+        <h3>Documents Management</h3>
+        <p>Every certificate, licence and permit — tracked, version-controlled, and never expired without warning.</p>
+        <ul>
+          <li><div><strong>Document Expiry Tracking</strong> — automatic reminders for every certificate and permit.</div></li>
+          <li><div><strong>Vehicle Registration &amp; Insurance</strong> — unified vault for every paper on every unit.</div></li>
+          <li><div><strong>Driver Licences &amp; Endorsements</strong> — monitor validity, types, and renewal windows.</div></li>
+          <li><div><strong>Tax &amp; Compliance Filings</strong> — keep your fleet audit-ready year round.</div></li>
+          <li><div><strong>Version History &amp; Audit Trail</strong> — see every upload, replace and download.</div></li>
+          <li><div><strong>Role-Based Document Access</strong> — share with the right people only.</div></li>
+        </ul>
+      </div>
+      <div class="tab-illus">
+        <img class="tab-img" src="./assets/deep-docs.png" alt="Documents Management" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 7. WHY US ============================ -->
+<section id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Why Industry Leaders Choose Goti IoT as Their Technology Partner</h2>
+      <p>We do not just build software. We engineer competitive advantage for fleet businesses worldwide.</p>
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat"><div class="num" data-count="60" data-suffix="+">0</div><div class="label">Expert Team Members</div></div>
+      <div class="stat"><div class="num" data-count="10" data-suffix="">0</div><div class="label">Years of Industry Experience</div></div>
+      <div class="stat"><div class="num" data-count="6" data-suffix="">0</div><div class="label">Continents Served</div></div>
+      <div class="stat"><div class="num" data-count="98" data-suffix="%">0</div><div class="label">Client Satisfaction Rate</div></div>
+    </div>
+
+    <div class="trust-grid">
+      <article class="trust-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5M6 9a6 6 0 0 0 12 0M12 15v6M9 21h6"/></svg></div>
+        <h4>10 Years of Domain Mastery</h4>
+        <p>A full decade building, scaling, and evolving fleet intelligence platforms. We have solved every edge case in the industry.</p>
+      </article>
+      <article class="trust-card reveal delay-1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+        <h4>Active on 6 Continents</h4>
+        <p>Our solutions operate in real fleet environments across the world's most demanding markets — from Southeast Asia to Europe to Africa.</p>
+      </article>
+      <article class="trust-card reveal delay-2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h4>World-Class Cybersecurity</h4>
+        <p>Recognized globally as one of the best secure software development firms. Your data and your clients' data are protected at the highest standard.</p>
+      </article>
+      <article class="trust-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M3 21a6 6 0 0 1 12 0M16 4a4 4 0 0 1 0 8M21 21a6 6 0 0 0-5-5.9"/></svg></div>
+        <h4>60+ Fleet Tech Specialists</h4>
+        <p>IoT engineers, AI developers, mobile architects, backend experts, and QA — a full dedicated team, not a small agency.</p>
+      </article>
+      <article class="trust-card reveal delay-1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+        <h4>B2B-First, Always</h4>
+        <p>Every feature and every release exists to make fleet businesses more profitable. We are never distracted by consumer products.</p>
+      </article>
+      <article class="trust-card reveal delay-2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+        <h4>98% Client Retention</h4>
+        <p>Not just satisfied clients — loyal, long-term partners. Our retention rate speaks louder than any sales pitch.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 8. CTA BAND ============================ -->
+<section class="cta-band">
+  <div class="container cta-inner reveal">
+    <div>
+      <h2>See Goti IoT in Action</h2>
+      <p>Book a live demo and see exactly how your fleet operations transform — or schedule a one-on-one session with our solutions team.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="./contact.html#book" class="btn btn-primary">Watch a Demo</a>
+      <a href="./contact.html#book" class="btn btn-outline-white">Book a Meeting</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 9. CLIENTS ============================ -->
+<section id="clients">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Clients</span>
+      <h2>Trusted by Industry Leaders Worldwide</h2>
+      <p>Companies running smarter, more profitable fleets with Goti IoT.</p>
+    </div>
+  </div>
+
+  <div class="marquee-wrap reveal">
+    <div class="marquee">
+      <!-- Real client logos — 5 logos, duplicated 4x for a dense seamless loop -->
+      <div class="client-logo"><img src="./clients/jamuna-oil.png" alt="Jamuna Oil Company" /></div>
+      <div class="client-logo"><img src="./clients/meghna-oil.png" alt="Meghna Oil Company" /></div>
+      <div class="client-logo"><img src="./clients/padma-oil.png" alt="Padma Oil Company" /></div>
+      <div class="client-logo"><img src="./clients/bangladesh-petroleum.png" alt="Bangladesh Petroleum Corporation" /></div>
+      <div class="client-logo"><img src="./clients/nits-ntrack.png" alt="NITS Service Pvt. Ltd" /></div>
+      <div class="client-logo"><img src="./clients/jamuna-oil.png" alt="Jamuna Oil Company" /></div>
+      <div class="client-logo"><img src="./clients/meghna-oil.png" alt="Meghna Oil Company" /></div>
+      <div class="client-logo"><img src="./clients/padma-oil.png" alt="Padma Oil Company" /></div>
+      <div class="client-logo"><img src="./clients/bangladesh-petroleum.png" alt="Bangladesh Petroleum Corporation" /></div>
+      <div class="client-logo"><img src="./clients/nits-ntrack.png" alt="NITS Service Pvt. Ltd" /></div>
+      <!-- duplicate set for seamless loop (aria-hidden) -->
+      <div class="client-logo" aria-hidden="true"><img src="./clients/jamuna-oil.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/meghna-oil.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/padma-oil.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/bangladesh-petroleum.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/nits-ntrack.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/jamuna-oil.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/meghna-oil.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/padma-oil.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/bangladesh-petroleum.png" alt="" /></div>
+      <div class="client-logo" aria-hidden="true"><img src="./clients/nits-ntrack.png" alt="" /></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="testimonial-slider reveal" id="testimonialSlider" aria-roledescription="carousel" aria-label="Customer testimonials">
+      <div class="testimonial-viewport">
+        <div class="testimonial-track" id="testimonialTrack">
+          <article class="testimonial" aria-roledescription="slide">
+            <div class="stars">★★★★★</div>
+            <blockquote>“The driver scoring system alone paid for the entire platform in six months. Our accident rate dropped 34% and our insurance costs followed.”</blockquote>
+            <div class="who">
+              <div class="avatar">SP</div>
+              <div>
+                <div class="name">Sara Patel</div>
+                <div class="title">Operations Director · Vertex Cargo Lines</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial" aria-roledescription="slide">
+            <div class="stars">★★★★★</div>
+            <blockquote>“We white-labeled Goti IoT as the backend for 12,000+ end-customer devices. Zero downtime in three years. That is the kind of reliability we needed.”</blockquote>
+            <div class="who">
+              <div class="avatar">MO</div>
+              <div>
+                <div class="name">Michael Osei</div>
+                <div class="title">CEO · Continental Tracking Partners</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial" aria-roledescription="slide">
+            <div class="stars">★★★★★</div>
+            <blockquote>“Fuel costs were our biggest line item. Goti IoT shaved 18% in the first quarter — the route optimization and idle-time alerts pay back every single month.”</blockquote>
+            <div class="who">
+              <div class="avatar">AR</div>
+              <div>
+                <div class="name">Anika Rahman</div>
+                <div class="title">Fleet Manager · Meridian Logistics</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots" role="tablist" aria-label="Choose testimonial"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 11. FOOTER ============================ -->
+<footer class="site-foot" aria-labelledby="footBrand">
+  <div class="foot-stage">
+    <span class="foot-wordmark" aria-hidden="true"><img src="./assets/foot-wordmark.svg" alt="" /></span>
+
+    <div class="foot-center">
+      <h2 class="brand" id="footBrand">Goti IoT</h2>
+      <p class="tagline">Enterprise telematics and AI-powered fleet intelligence for B2B operators worldwide. Built for the businesses that move the world.</p>
+    </div>
+
+    <div>
+      <div class="foot-rule" aria-hidden="true"></div>
+      <div class="foot-base">
+        <span>© 2025 Goti IoT. All rights reserved</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =============================================================
+   STICKY NAV SHADOW
+   ============================================================= */
+const nav = document.getElementById('nav');
+const onScroll = () => {
+  if (window.scrollY > 8) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* =============================================================
+   MOBILE NAV (removed)
+   ============================================================= */
+
+/* =============================================================
+   TABS
+   ============================================================= */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const id = tab.dataset.tab;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      p.classList.toggle('active', p.dataset.panel === id);
+    });
+  });
+});
+
+/* =============================================================
+   COUNT-UP STATS (Intersection Observer, once)
+   ============================================================= */
+const countUp = (el) => {
+  const target = parseInt(el.dataset.count, 10);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1600;
+  const start = performance.now();
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const tick = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(easeOut(t) * target) + suffix;
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      statsObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+const statsRow = document.querySelector('.stats-row');
+if (statsRow) statsObserver.observe(statsRow);
+
+/* =============================================================
+   SCROLL REVEAL
+   ============================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* =============================================================
+   TESTIMONIAL SLIDER (one at a time, dot pagination, auto-advance)
+   ============================================================= */
+(function () {
+  const slider = document.getElementById('testimonialSlider');
+  if (!slider) return;
+  const track = document.getElementById('testimonialTrack');
+  const dotsWrap = document.getElementById('testimonialDots');
+  const slides = track.querySelectorAll('.testimonial');
+  const count = slides.length;
+  if (!count) return;
+
+  let idx = 0;
+  let timer = null;
+  const INTERVAL = 6000;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Build dots
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', `Show testimonial ${i + 1}`);
+    b.dataset.idx = String(i);
+    b.addEventListener('click', () => { go(i, true); });
+    dotsWrap.appendChild(b);
+  }
+  const dots = dotsWrap.querySelectorAll('button');
+
+  function go(n, fromUser) {
+    idx = (n + count) % count;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.forEach((d, i) => d.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+    if (fromUser) restart();
+  }
+
+  function tick() { go(idx + 1); }
+  function start() { if (!reduceMotion) timer = setInterval(tick, INTERVAL); }
+  function stop()  { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); start(); }
+
+  slider.addEventListener('mouseenter', stop);
+  slider.addEventListener('mouseleave', start);
+  slider.addEventListener('focusin', stop);
+  slider.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else start();
+  });
+
+  // Swipe support (touch)
+  let touchX = null;
+  slider.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1), true);
+    else start();
+    touchX = null;
+  });
+
+  go(0);
+  start();
+})();
+
+</script>
+
+</body>
+</html>
